@@ -11,7 +11,7 @@ It’s critical that the whole exchange (maybe except the /pair-pin-start) is do
 
 **10.1. RTSP pairing (required only once)**
 
-## START
+## SETUP START
 
 The **pair-pin-start** POST request starts the procedure
 
@@ -25,7 +25,7 @@ server → client
     RTSP/1.0 200 OK
     Server: AirTunes/320.20
 
-## STEP 1 - CONFIRM PIN  
+## SETUP STEP 1 - CONFIRM PIN  
   
 The **pair-setup-pin** POST request is used to display a PIN code on the AppleTV.  
   
@@ -99,7 +99,7 @@ server → client
     .|6........H.H.8q8....L........]fw....k.....|..7B>....6.z....+.9Es.7(...8E...j.W....U
     ...f..`.H...HE........onv>f.O......7.;&C..U.z@{... ......….….......................,
 
-## STEP 2 - run S****RP
+## SETUP STEP 2 - run S****RP
   
 Generate locally a 32 bytes random **auth\_secret** (named <a>) that will be used for all further verification with the AppleTV - DO NOT LOOSE IT.
 
@@ -209,7 +209,7 @@ server → client
     bplist00...UproofO...G.f.)....A....q.P)...................................(
     
 
-## STEP 3 (run AES)  
+## SETUP STEP 3 (run AES)  
   
 
 This last step is to confirm the secret **auth\_secret** <a>. It requires a sha512 digest, and an AES encryption in GCM (Galois Counter Mode, which provides encryption and signature). This builds an encrypted message <epk> with its signed <authTag>.  
@@ -297,7 +297,7 @@ server → client
 
 Now, before initialing any audio, video or exchange with the AppleTV, each RTSP session must be authenticated. This means that after a TEARDOWN, the same protocol must happen again (only the authentication, not the pairing). The **auth\_secret** <a> will now be used
 
-## STEP 1 – CREATE NEW KEYS
+## VERIFY STEP 1 – CREATE NEW KEYS
 
 Generate locally a random 32 bytes number and use a Curve25519 [elliptic curve Diffie–Hellman](https://en.wikipedia.org/wiki/Elliptic_curve_Diffie%E2%80%93Hellman) (ECDH) algorithm to build a verifier key pair <v\_pub> and <v\_priv> (32 bytes each).
 
@@ -326,7 +326,7 @@ server → client
     Server: AirTunes/320.20.1
     .............9...%....bN.KL9$k....N.........k.)...kI-..s_T...r.......Y.......9.41..h6..g....-..
 
-## STEP 2 - AES
+## VERIFY STEP 2 - AES
 
 This last step is to finalize the verification. It requires Ed25519, Curve25519, a sha512 digest, and an AES encryption in CTR (Counter) mode. This provides an encrypted message that will be sent in an HTTP/RTSP body
 
