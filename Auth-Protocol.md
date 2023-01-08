@@ -1,5 +1,3 @@
- p { color: #000000; font-family: "Times New Roman", serif; font-size: 12pt } p.msonormal { margin-bottom: 0.35cm; font-family: "Calibri", sans-serif; font-size: 11pt; line-height: 115% } p.msolistparagraph { margin-left: 1.27cm; margin-bottom: 0.35cm; font-family: "Calibri", sans-serif; font-size: 11pt; line-height: 115% } a:link { color: #0000ff } a:visited { color: #800080 }
-
 _Version 0.12_
 
 10\. Pairing & Authenticating
