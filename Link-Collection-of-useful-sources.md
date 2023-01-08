@@ -4,6 +4,7 @@
  * https://github.com/openairplay/AirPlayAuth
  * https://ioncannon.net/projects/ap4j-player-java-airplay-player/
  * https://github.com/espes/Slave-in-the-Magic-Mirror
+ * https://en.wikipedia.org/wiki/AirPlay#AirPlay_Mirroring
 
 
 
